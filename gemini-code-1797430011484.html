@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a365d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="מעקב אישי מדויק ללימוד הלכות שבת לקראת מבחני הרבנות — עבודה מלאה ללא אינטרנט">
+<title>מעקב הלכות שבת · גרסה מדויקת</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --surface-3: #e3eaf3;
+  --fg: #0f172a;
+  --mut: #475569;
+  --line: #dbe2ec;
+
+  --primary: #1a4b84;
+  --primary-2: #123661;
+  --primary-soft: rgba(26, 75, 132, 0.11);
+  --primary-contrast: #ffffff;
+
+  --secondary: #0f766e;
+  --secondary-soft: rgba(15, 118, 110, 0.12);
+
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.12);
+  --bad: #b91c1c;
+  --bad-soft: rgba(185, 28, 28, 0.12);
+
+  --elev-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --elev-2: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --elev-3: 0 14px 32px rgba(15, 23, 42, 0.14);
+
+  --r-xl: 24px;
+  --r-lg: 18px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --font-scale: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b111c;
+    --surface: #121b2b;
+    --surface-2: #182438;
+    --surface-3: #20304a;
+    --fg: #f1f5f9;
+    --mut: #94a3b8;
+    --line: #23324b;
+
+    --primary: #60a5fa;
+    --primary-2: #3b82f6;
+    --primary-soft: rgba(96, 165, 250, 0.15);
+    --primary-contrast: #071324;
+
+    --secondary: #2dd4bf;
+    --secondary-soft: rgba(45, 212, 191, 0.14);
+
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.15);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, 0.15);
+
+    --elev-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --elev-2: 0 8px 22px rgba(0, 0, 0, 0.42);
+    --elev-3: 0 16px 36px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b111c;
+  --surface: #121b2b;
+  --surface-2: #182438;
+  --surface-3: #20304a;
+  --fg: #f1f5f9;
+  --mut: #94a3b8;
+  --line: #23324b;
+
+  --primary: #60a5fa;
+  --primary-2: #3b82f6;
+  --primary-soft: rgba(96, 165, 250, 0.15);
+  --primary-contrast: #071324;
+
+  --secondary: #2dd4bf;
+  --secondary-soft: rgba(45, 212, 191, 0.14);
+
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.15);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.15);
+
+  --elev-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --elev-2: 0 8px 22px rgba(0, 0, 0, 0.42);
+  --elev-3: 0 16px 36px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Google Sans", "Noto Sans Hebrew", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: calc(16px * var(--font-scale));
+  line-height: 1.52;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+}
+
+.app-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 14px 28px;
+}
+
+/* כותרת עליונה בסגנון אפליקציית Google מודרנית */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--elev-1);
+  margin-bottom: 12px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  flex: 0 0 auto;
+  box-shadow: var(--elev-1);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--mut);
+  margin-top: 1px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.icon-chip-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.icon-chip-btn:active { transform: scale(0.94); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  margin: 10px 0;
+  box-shadow: var(--elev-1);
+}
+
+body.anim .card {
+  animation: cardIn 0.2s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.card-head h2, .card-head h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.mut { color: var(--mut); font-size: 0.88rem; }
+.small { font-size: 0.8rem; }
+.bold { font-weight: 700; }
+.num-big { font-size: 1.55rem; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; }
+
+.ok { color: var(--ok); font-weight: 700; }
+.warn { color: var(--amber); font-weight: 700; }
+.bad { color: var(--bad); font-weight: 700; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.pill.teal { background: var(--secondary-soft); color: var(--secondary); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--amber-soft); color: var(--amber); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+@media (max-width: 360px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px;
+  box-shadow: var(--elev-1);
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(125deg, var(--primary-soft), var(--surface) 55%, var(--secondary-soft));
+}
+
+@media (max-width: 440px) {
+  .hero-card { flex-direction: column; text-align: center; }
+}
+
+.ring {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg { fill: none; stroke: var(--surface-3); stroke-width: 10; }
+.ring-fg { fill: none; stroke: var(--secondary); stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 0.45s ease; }
+.ring-txt { transform: rotate(90deg); transform-origin: 60px 60px; font-size: 26px; font-weight: 800; fill: var(--fg); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { filter: brightness(1.04); }
+.btn:active { transform: scale(0.97); }
+.btn.teal { background: var(--secondary); color: #ffffff; }
+.btn.ok { background: var(--ok); color: #ffffff; }
+.btn.bad { background: var(--bad); color: #ffffff; }
+.btn.tonal { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.btn.sec { background: var(--surface-2); color: var(--fg); border-color: var(--line); }
+.btn.sm { min-height: 36px; padding: 6px 11px; font-size: 0.82rem; border-radius: var(--r-sm); }
+.btn.full { width: 100%; }
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-row .btn { flex: 1 1 90px; }
+
+/* שורת חיפוש וסינון בספריית הסימנים */
+.sticky-search {
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  z-index: 15;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  box-shadow: var(--elev-2);
+  margin-bottom: 12px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.jump-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.jump-row select {
+  flex: 1 1 150px;
+  margin: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 0.86rem;
+}
+
+.chip-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-top: 8px;
+  scrollbar-width: none;
+}
+
+.chip-scroll::-webkit-scrollbar { display: none; }
+
+.fchip {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--mut);
+  border-radius: 999px;
+  padding: 6px 13px;
+  min-height: 36px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fchip.on {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+
+/* כרטיס סימן */
+.sim-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 8px;
+  align-items: center;
+  padding: 13px;
+  margin-bottom: 10px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line);
+  box-shadow: var(--elev-1);
+}
+
+.sim-item.st-done { border-inline-start-color: var(--ok); }
+.sim-item.st-prog { border-inline-start-color: var(--amber); }
+.sim-item.st-none { border-inline-start-color: var(--secondary); }
+
+.sim-meta { cursor: pointer; }
+.sim-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sim-title { font-weight: 800; font-size: 1.02rem; }
+
+.sim-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+  margin-top: 6px;
+  max-width: 240px;
+}
+
+.sim-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--secondary);
+  transition: width 0.25s ease;
+}
+
+.sim-item.st-done .sim-bar > i { background: var(--ok); }
+.sim-item.st-prog .sim-bar > i { background: var(--amber); }
+
+.layer-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+}
+
+.layer-btn {
+  min-height: 44px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.layer-btn:active { transform: scale(0.95); }
+.layer-btn.on { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
+.layer-btn.all { background: var(--secondary-soft); color: var(--secondary); border-color: transparent; }
+.sim-item.st-done .layer-btn.all { background: var(--ok-soft); color: var(--ok); }
+
+.seif-drawer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 11px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.seif-hdr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.seif-num {
+  min-width: 42px;
+  min-height: 38px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seif-num.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #ffffff;
+}
+
+.range-row {
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.range-row input {
+  width: 72px;
+  margin: 0;
+  padding: 6px 8px;
+  min-height: 36px;
+}
+
+.wk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+
+.wk-row.cur {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  font-weight: 700;
+}
+
+.masechet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+
+.masechet-row.cur { background: var(--secondary-soft); }
+.masechet-row .m-info { flex: 1; min-width: 0; }
+.masechet-row .progress-track { height: 7px; margin: 5px 0 0; }
+
+.masechet-row .m-ck {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--mut);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.masechet-row.dn .m-ck { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+.masechet-row.dn .progress-fill { background: var(--ok); }
+
+label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--surface-2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  width: 100%;
+  margin: 5px 0 8px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  transform: scale(1.2);
+  accent-color: var(--primary);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+/* סרגל ניווט תחתון בסגנון Google Navigation Bar */
+nav.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+}
+
+nav.bottom-nav button {
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--mut);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 54px;
+  padding: 4px 2px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.nav-pill {
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: 1.18rem;
+  line-height: 1.15;
+  transition: background 0.14s ease;
+}
+
+nav.bottom-nav button.on {
+  color: var(--primary);
+}
+
+nav.bottom-nav button.on .nav-pill {
+  background: var(--primary-soft);
+}
+
+/* Snackbar עם אפשרות ביטול (Undo) */
+.snackbar {
+  position: fixed;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 520px;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 85;
+  box-shadow: var(--elev-3);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.snackbar-undo {
+  background: transparent;
+  border: 0;
+  color: var(--amber);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+@keyframes fall {
+  to { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
+}
+
+.cf {
+  position: fixed;
+  top: -24px;
+  font-size: 1.3rem;
+  z-index: 75;
+  font-style: normal;
+  animation: fall 1.9s ease-in forwards;
+  pointer-events: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  box-shadow: var(--elev-3);
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">ש״ב</div>
+      <div>
+        <h1 class="brand-title">מעקב הלכות שבת</h1>
+        <div class="brand-sub" id="topSub">סימנים רמ״ב–שמ״ד · דיוק מלא ללא אינטרנט</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-chip-btn" id="quickThemeBtn" title="החלף ערכת נושא" aria-label="החלף ערכת נושא">🌓</button>
+      <span class="streak-badge" id="topStreak">🔥 0</span>
+    </div>
+  </header>
+
+  <nav class="bottom-nav" id="nav" aria-label="ניווט ראשי"></nav>
+  <main id="v"><div class="card">טוען נתונים…</div></main>
+</div>
+
+<div id="snackRoot"></div>
+<div id="modalRoot"></div>
+
+<script>
+const A = 242, B = 344, N = B - A + 1, DAY = 864e5, WK = 7 * DAY;
+const DEFAULT_LAYERS = [
+  { id: 't', label: 'טור', enabled: true, weight: 1 },
+  { id: 's', label: 'שו״ע', enabled: true, weight: 1 },
+  { id: 'm', label: 'משנ״ב', enabled: true, weight: 1 }
+];
+
+/* מספר הסעיפים בכל סימן, רמ״ב עד שמ״ד (סה״כ 925) */
+const SE = [1,2,6,6,5,6,4,4,2,2,7,8,9,3,1,8,1,7,2,4,3,17,10,4,13,3,13,1,2,17,10,7,4,12,5,5,1,7,2,1,7,1,7,7,5,1,10,2,2,6,2,3,5,1,8,5,15,10,1,51,13,27,3,23,14,22,52,5,9,9,10,10,12,13,12,7,19,17,20,19,6,10,15,16,13,4,49,9,11,10,4,3,27,5,13,4,8,7,14,3,1,1,2];
+const T = SE.reduce((a, b) => a + b, 0);
+const CUM = [];
+SE.reduce((a, b, i) => (CUM[i] = a, a + b), 0);
+
+const sg = (f, t) => f === t ? 'סעיף ' + f : 'סעיפים ' + f + '–' + t;
+const today = () => {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+};
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const pd = s => {
+  const [y, m, d] = (s || '').split('-').map(Number);
+  return new Date(y || 2026, (m || 1) - 1, d || 1);
+};
+const fd = d => d.toLocaleDateString('he-IL', { day: 'numeric', month: 'short', year: '2-digit' });
+
+function heb(n) {
+  const o = [[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+  let r = n, t = '';
+  if (r % 100 === 15 || r % 100 === 16) {
+    t = r % 100 === 15 ? 'טו' : 'טז';
+    r -= r % 100;
+  }
+  let s = '';
+  for (const [v, c] of o) while (r >= v) { s += c; r -= v; }
+  s += t;
+  return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
+}
+
+const normHeb = str => (str || '').replace(/["״׳'\-\s]/g, '').trim();
+
+let S = {
+  start: iso(today()),
+  end: iso(new Date(today().getTime() + 78 * WK)),
+  rev: 8,
+  catchEvery: 7,
+  mode: 'se',
+  weeklySeOverride: 0,
+  dailyGoalSe: 0,
+  streakGoal: 7,
+  hideCompletedInAll: false,
+  autoExpandNext: false,
+  celebrate: true,
+  animations: true,
+  fontSize: 'md',
+  theme: 'auto',
+  layers: DEFAULT_LAYERS.map(x => ({ ...x })),
+  done: {},
+  sf: {},
+  days: {},
+  history: {},
+  sh: { ord: 'sed', cur: 0, pg: {}, log: {} },
+  snapshot: null
+};
+
+let tab = 'home';
+let moreView = 'menu'; // menu | shas | log | set
+let settingsSec = 'plan'; // plan | layers | display | data
+let searchQuery = '';
+let statusFilter = 'all';
+let lastFocusedSearch = false;
+let undoStack = [];
+let snackTimer = null;
+const OPEN = new Set();
+
+function activeLayers() {
+  const list = (S.layers && S.layers.length) ? S.layers : DEFAULT_LAYERS;
+  const enabled = list.filter(x => x.enabled);
+  return enabled.length ? enabled : [list[0]];
+}
+
+function totalLayerWeight() {
+  return activeLayers().reduce((acc, l) => acc + (Number(l.weight) > 0 ? Number(l.weight) : 1), 0) || 1;
+}
+
+const sfOf = n => Array.isArray(S.sf && S.sf[n]) ? S.sf[n] : [];
+
+function full(n) {
+  return activeLayers().every(l => !!S.done[n + l.id]);
+}
+
+function inProg(n) {
+  if (full(n)) return false;
+  return activeLayers().some(l => !!S.done[n + l.id]) || sfOf(n).length > 0;
+}
+
+function simStatus(n) {
+  if (full(n)) return 'done';
+  if (inProg(n)) return 'prog';
+  return 'none';
+}
+
+function simWeightedRatio(n) {
+  const totalSe = SE[n - A];
+  const act = activeLayers();
+  const wSum = totalLayerWeight();
+  let earned = 0;
+  for (const l of act) {
+    const w = Number(l.weight) > 0 ? Number(l.weight) : 1;
+    if (S.done[n + l.id]) {
+      earned += w * totalSe;
+    } else if (l.id === 's' && sfOf(n).length) {
+      earned += w * Math.min(totalSe, sfOf(n).length);
+    }
+  }
+  return Math.min(1, earned / (wSum * totalSe));
+}
+
+function simProgressPct(n) {
+  return Math.round(simWeightedRatio(n) * 100);
+}
+
+/* סעיפים שקולים משוקללים (0..925) — מדויק גם כשחלק מהשכבות הושלמו */
+function effectiveSeDone() {
+  let sum = 0;
+  for (let n = A; n <= B; n++) sum += SE[n - A] * simWeightedRatio(n);
+  return sum;
+}
+
+function totalWeightedPct() {
+  return Math.min(100, Math.round((effectiveSeDone() / T) * 100));
+}
+
+function wFullSe() {
+  let c = 0;
+  for (let n = A; n <= B; n++) if (full(n)) c += SE[n - A];
+  return c;
+}
+
+function fullCnt() {
+  let c = 0;
+  for (let n = A; n <= B; n++) if (full(n)) c++;
+  return c;
+}
+
+function applyAppearance() {
+  const mode = S.theme || 'auto';
+  if (mode === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else if (mode === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+
+  const scaleMap = { sm: 0.92, md: 1, lg: 1.08, xl: 1.18 };
+  document.documentElement.style.setProperty('--font-scale', scaleMap[S.fontSize] || 1);
+  document.body.classList.toggle('anim', S.animations !== false);
+}
+
+function showSnack(message, allowUndo = false) {
+  const root = document.getElementById('snackRoot');
+  clearTimeout(snackTimer);
+  root.innerHTML = `
+    <div class="snackbar" role="status" aria-live="polite">
+      <span>${message}</span>
+      ${allowUndo && undoStack.length ? `<button type="button" class="snackbar-undo" id="snackUndoBtn">בטל</button>` : ''}
+    </div>
+  `;
+  const btn = document.getElementById('snackUndoBtn');
+  if (btn) {
+    btn.onclick = () => {
+      const prev = undoStack.pop();
+      if (!prev) return;
+      S.done = prev.done;
+      S.sf = prev.sf;
+      S.days = prev.days;
+      S.history = prev.history;
+      S.sh = prev.sh;
+      save();
+      root.innerHTML = '';
+      render();
+      showSnack('הפעולה בוטלה', false);
+    };
+  }
+  snackTimer = setTimeout(() => { root.innerHTML = ''; }, 3400);
+}
+
+function pushUndoPoint() {
+  undoStack.push({
+    done: JSON.parse(JSON.stringify(S.done || {})),
+    sf: JSON.parse(JSON.stringify(S.sf || {})),
+    days: JSON.parse(JSON.stringify(S.days || {})),
+    history: JSON.parse(JSON.stringify(S.history || {})),
+    sh: JSON.parse(JSON.stringify(S.sh || {}))
+  });
+  if (undoStack.length > 12) undoStack.shift();
+}
+
+function openConfirm({ title, body, confirmText = 'אישור', cancelText = 'ביטול', danger = false, onConfirm }) {
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `
+    <div class="modal-backdrop" id="confirmBackdrop" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3 style="margin:0 0 8px;font-size:1.08rem;font-weight:800">${title}</h3>
+        <div class="mut" style="margin-bottom:14px;line-height:1.5">${body}</div>
+        <div class="btn-row">
+          <button type="button" class="btn ${danger ? 'bad' : 'teal'}" id="mOk">${confirmText}</button>
+          <button type="button" class="btn sec" id="mCancel">${cancelText}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const close = () => { root.innerHTML = ''; };
+  document.getElementById('mCancel').onclick = close;
+  document.getElementById('confirmBackdrop').onclick = e => { if (e.target.id === 'confirmBackdrop') close(); };
+  document.getElementById('mOk').onclick = () => {
+    close();
+    if (typeof onConfirm === 'function') onConfirm();
+  };
+}
+
+function save() {
+  try {
+    localStorage.setItem('shabbatTracker', JSON.stringify(S));
+  } catch (e) {
+    showSnack('שגיאה בשמירה מקומית — בדוק מקום אחסון', false);
+  }
+}
+
+function recordHistory(dateStr, entryText, seDelta = 0) {
+  S.history = S.history || {};
+  S.days = S.days || {};
+  S.days[dateStr] = 1;
+  const dayObj = S.history[dateStr] || { items: [], se: 0 };
+  dayObj.items.unshift(entryText);
+  dayObj.items = dayObj.items.slice(0, 25);
+  dayObj.se = Math.max(0, Math.round(((dayObj.se || 0) + seDelta) * 10) / 10);
+  S.history[dateStr] = dayObj;
+}
+
+function saveSnapshot() {
+  S.snapshot = {
+    at: new Date().toISOString(),
+    done: JSON.parse(JSON.stringify(S.done || {})),
+    sf: JSON.parse(JSON.stringify(S.sf || {})),
+    days: JSON.parse(JSON.stringify(S.days || {})),
+    history: JSON.parse(JSON.stringify(S.history || {})),
+    sh: JSON.parse(JSON.stringify(S.sh || {}))
+  };
+}
+
+function weeks(md) {
+  const s = pd(S.start), e = pd(S.end);
+  const W = Math.max(4, Math.round((e - s) / WK));
+  const ty = [];
+  for (let i = 1; i <= W; i++) {
+    ty.push(i > W - S.rev ? 'r' : (S.catchEvery > 0 && i % S.catchEvery === 0) ? 'c' : 'l');
+  }
+  const Lc = ty.filter(x => x === 'l').length || 1;
+  let k = 0;
+  return ty.map((t, i) => {
+    const w = { i, t, d: new Date(s.getTime() + i * WK) };
+    if (t === 'l') {
+      const sm = (md || S.mode) === 'sim';
+      const customPerWeek = Number(S.weeklySeOverride) > 0 && !sm ? Number(S.weeklySeOverride) : 0;
+      if (customPerWeek > 0) {
+        w.lo = Math.min(T, k * customPerWeek);
+        k++;
+        w.hi = Math.min(T, k * customPerWeek);
+        w.segs = [];
+        for (let n = A; n <= B; n++) {
+          const c = CUM[n - A], x = Math.max(c, w.lo), y = Math.min(c + SE[n - A], w.hi);
+          if (y > x) w.segs.push([n, x - c + 1, y - c, SE[n - A]]);
+        }
+      } else {
+        const U = sm ? N : T;
+        w.lo = Math.round(k * U / Lc);
+        k++;
+        w.hi = Math.round(k * U / Lc);
+        w.segs = [];
+        if (sm) {
+          for (let n = A + w.lo; n < A + w.hi; n++) w.segs.push([n, 1, SE[n - A], SE[n - A]]);
+        } else {
+          for (let n = A; n <= B; n++) {
+            const c = CUM[n - A], x = Math.max(c, w.lo), y = Math.min(c + SE[n - A], w.hi);
+            if (y > x) w.segs.push([n, x - c + 1, y - c, SE[n - A]]);
+          }
+        }
+      }
+      w.se = w.segs.reduce((a, q) => a + q[2] - q[1] + 1, 0);
+      if (w.segs.length) {
+        w.a = w.segs[0][0];
+        w.b = w.segs[w.segs.length - 1][0];
+      }
+    }
+    return w;
+  });
+}
+
+function curWeek() {
+  return Math.floor((today() - pd(S.start)) / WK);
+}
+
+function schedOf(W, n) {
+  const w = W.find(x => x.t === 'l' && x.segs.some(q => q[0] === n && q[2] === q[3]));
+  return w ? w.i : -1;
+}
+
+function setSf(n, a) {
+  S.sf = S.sf || {};
+  const clean = [...new Set(a)].filter(x => x >= 1 && x <= SE[n - A]).sort((x, y) => x - y);
+  if (clean.length) S.sf[n] = clean;
+  else delete S.sf[n];
+}
+
+function syncS(n, d) {
+  if (sfOf(n).length === SE[n - A]) S.done[n + 's'] = S.done[n + 's'] || d;
+  else delete S.done[n + 's'];
+}
+
+function sfGrid(n) {
+  const a = sfOf(n), m = SE[n - A];
+  return `<div class="seif-drawer">
+    <div class="seif-hdr">
+      <span class="mut bold">סעיפים בסימן ${heb(n)} (${a.length}/${m}):</span>
+      <button type="button" class="btn sm sec" data-n="${n}" data-l="qa">${a.length === m ? 'נקה הכל' : 'סמן הכל'}</button>
+    </div>
+    ${Array.from({ length: m }, (_, i) => `<button type="button" class="seif-num ${a.includes(i + 1) ? 'on' : ''}" data-n="${n}" data-l="q${i + 1}">${i + 1}</button>`).join('')}
+    ${m >= 4 ? `<div class="range-row">
+      <span class="mut small">טווח:</span>
+      <input type="number" min="1" max="${m}" value="1" id="rFrom_${n}" aria-label="מסעיף">
+      <span class="mut small">עד</span>
+      <input type="number" min="1" max="${m}" value="${Math.min(m, 5)}" id="rTo_${n}" aria-label="עד סעיף">
+      <button type="button" class="btn sm teal" data-n="${n}" data-l="qr">סמן טווח</button>
+    </div>` : ''}
+  </div>`;
+}
+
+function row(n) {
+  const st = simStatus(n);
+  const labelMap = { done: 'הושלם', prog: 'בתהליך', none: 'טרם התחיל' };
+  const sfArr = sfOf(n);
+  const totalSe = SE[n - A];
+  const spct = simProgressPct(n);
+  const open = OPEN.has(n);
+  const act = activeLayers();
+  const cols = Math.min(4, act.length + 1);
+
+  return `<div class="sim-item st-${st}">
+    <div class="sim-meta" data-n="${n}" data-l="x">
+      <div class="sim-top">
+        <span class="sim-title">סימן ${heb(n)}</span>
+        <span class="pill ${st === 'done' ? 'ok' : st === 'prog' ? 'warn' : 'teal'}">${labelMap[st]}</span>
+      </div>
+      <div class="mut small">${totalSe} סעיפים${sfArr.length && !S.done[n + 's'] ? ` · ${sfArr.length} סעיפים מסומנים` : ''} · ${open ? 'סגור סעיפים ▴' : 'סעיפים ▾'}</div>
+      <div class="sim-bar"><i style="width:${spct}%"></i></div>
+    </div>
+    <div class="pill teal">${spct}%</div>
+    <div class="layer-grid" style="grid-template-columns:repeat(${cols},1fr)">
+      ${act.map(l => `<button type="button" class="layer-btn ${S.done[n + l.id] ? 'on' : ''}" data-n="${n}" data-l="${l.id}">${l.label}</button>`).join('')}
+      <button type="button" class="layer-btn all" data-n="${n}" data-l="a">${full(n) ? 'נקה' : '✓ הכל'}</button>
+    </div>
+    ${open ? sfGrid(n) : ''}
+  </div>`;
+}
+
+function streak() {
+  const d = new Set([...Object.values(S.done || {}), ...Object.keys(S.days || {})]);
+  let n = 0, c = today();
+  if (!d.has(iso(c))) c = new Date(c.getFullYear(), c.getMonth(), c.getDate() - 1);
+  while (d.has(iso(c))) {
+    n++;
+    c = new Date(c.getFullYear(), c.getMonth(), c.getDate() - 1);
+  }
+  return n;
+}
+
+function burst(n) {
+  if (S.celebrate === false) return;
+  showSnack('🎉 סימן ' + heb(n) + ' הושלם!', true);
+  if (S.animations !== false) {
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement('i');
+      c.className = 'cf';
+      c.textContent = ['🎉', '✨', '⭐', '🟢'][i % 4];
+      c.style.left = Math.random() * 96 + 'vw';
+      c.style.animationDelay = Math.random() * 0.35 + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 2200);
+    }
+  }
+}
+
+function home(W) {
+  const fc = fullCnt();
+  const pct = totalWeightedPct();
+  const effDone = effectiveSeDone();
+  const fullSe = wFullSe();
+  const ci = curWeek();
+
+  let late = 0, lateS = 0;
+  for (let n = A; n <= B; n++) {
+    const w = schedOf(W, n);
+    if (w >= 0 && w < ci && !full(n)) {
+      late++;
+      lateS += SE[n - A];
+    }
+  }
+
+  const learnLeft = W.filter(w => w.t === 'l' && w.i >= Math.max(ci, 0)).length;
+  const remEff = Math.max(0, Math.round(T - effDone));
+  const el = Math.max(0, (today() - pd(S.start)) / WK);
+  const pace = el >= 1 ? (effDone / el).toFixed(1) : '—';
+  const reqPace = learnLeft ? (remEff / learnLeft).toFixed(1) : '—';
+
+  let nxt = null;
+  for (let n = A; n <= B; n++) {
+    if (!full(n)) { nxt = n; break; }
+  }
+
+  const td = iso(today());
+  const histToday = (S.history && S.history[td]) || { items: [], se: 0 };
+  const activeWeekObj = (ci >= 0 && ci < W.length) ? W[ci] : null;
+  const weeklyTargetSe = activeWeekObj && activeWeekObj.t === 'l' ? activeWeekObj.se : (learnLeft ? Math.ceil(remEff / learnLeft) : 0);
+  const dailyTargetSe = Number(S.dailyGoalSe) > 0 ? Number(S.dailyGoalSe) : (weeklyTargetSe ? Math.max(1, Math.ceil(weeklyTargetSe / 7)) : 0);
+  const doneTodaySe = Math.min(dailyTargetSe || 999, Math.round(histToday.se || 0));
+  const remTodaySe = dailyTargetSe ? Math.max(0, dailyTargetSe - doneTodaySe) : 0;
+
+  let weekDoneSe = 0, weekTotalSe = 0, weekLabel = 'טרם התחיל';
+  if (ci < 0) {
+    weekLabel = 'מתחיל ב-' + fd(pd(S.start));
+  } else if (ci >= W.length) {
+    weekLabel = 'הלוח הסתיים';
+  } else if (activeWeekObj.t === 'l') {
+    weekTotalSe = activeWeekObj.se || 0;
+    weekLabel = `שבוע ${activeWeekObj.i + 1}`;
+    for (const [sn, f, t] of activeWeekObj.segs) {
+      const segLen = t - f + 1;
+      weekDoneSe += segLen * simWeightedRatio(sn);
+    }
+    weekDoneSe = Math.min(weekTotalSe, Math.round(weekDoneSe));
+  } else {
+    weekLabel = `שבוע ${activeWeekObj.i + 1} · ${activeWeekObj.t === 'c' ? 'השלמה' : 'חזרה'}`;
+  }
+  const weekPct = weekTotalSe ? Math.min(100, Math.round(weekDoneSe * 100 / weekTotalSe)) : 100;
+
+  const stHtml = ci < 0
+    ? '<span class="mut">הלוח טרם התחיל</span>'
+    : late === 0
+      ? '<span class="ok">✔ עומד ביעדי הלוח</span>'
+      : `<span class="bad">בפיגור של ${late} סימנים (${lateS} סעיפים)</span>`;
+
+  return `
+    <div class="card hero-card">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" style="stroke-dasharray:${(pct * 3.267).toFixed(1)} 327"/>
+        <text x="60" y="70" text-anchor="middle" class="ring-txt">${pct}%</text>
+      </svg>
+      <div style="flex:1;min-width:0">
+        <div class="card-head" style="margin-bottom:4px">
+          <span class="pill">${fd(today())}</span>
+          ${stHtml}
+        </div>
+        <div class="mut small">התקדמות משוקללת מדויקת (${Math.round(effDone)} מתוך ${T} סעיפים שקולים)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        ${nxt
+          ? `<button type="button" class="btn full" id="goNextSim">המשך לסימן הבא: סימן ${heb(nxt)} ←</button>`
+          : `<div class="ok">השלמת את כל ${N} הסימנים! 🎉</div>`}
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top"><span class="mut small">סימנים מלאים</span><span class="pill ok">${fc}/${N}</span></div>
+        <div class="num-big">${fc} <span class="mut small">/ ${N}</span></div>
+        <div class="mut small">${fullSe} סעיפים בכל השכבות</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="mut small">יעד יומי</span><span class="pill teal">${dailyTargetSe || '—'} סע׳</span></div>
+        <div class="num-big">${dailyTargetSe ? doneTodaySe + '/' + dailyTargetSe : '—'}</div>
+        <div class="mut small">${dailyTargetSe ? (remTodaySe ? `נותרו היום ${remTodaySe} סעיפים` : 'היעד היומי הושלם ✔') : 'שבוע חזרה/השלמה'}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="mut small">${weekLabel}</span><span class="pill">${weekTotalSe ? weekPct + '%' : '—'}</span></div>
+        <div class="num-big">${weekTotalSe ? weekPct + '%' : '—'}</div>
+        <div class="mut small">${weekTotalSe ? `${weekDoneSe} מתוך ${weekTotalSe} סעיפים` : 'ללא מכסת סעיפים חדשים'}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="mut small">קצב נדרש / בפועל</span><span class="pill warn">${reqPace}</span></div>
+        <div class="num-big">${reqPace} <span class="mut small">סע׳/שבע׳</span></div>
+        <div class="mut small">בפועל: ${pace} סעיפים לשבוע</div>
+      </div>
+    </div>
+
+    ${checkCard()}${planCard(W)}${aheadCard(W)}
+
+    <div class="card">
+      <div class="mut small">שבועות לימוד שנותרו: <b>${learnLeft}</b> · סיום מתוכנן: <b>${fd(pd(S.end))}</b> · סעיפים שקולים שנותרו: <b>${remEff}</b></div>
+    </div>
+  `;
+}
+
+function checkCard() {
+  const td = iso(today());
+  const histToday = (S.history && S.history[td]) || { items: [] };
+  const st = streak();
+  const stGoal = Number(S.streakGoal) || 7;
+  const todo = [];
+  for (let n = A; n <= B && todo.length < 2; n++) if (!full(n)) todo.push(n);
+  return `
+    <div class="card">
+      <div class="card-head">
+        <h3>סימון מהיר להיום</h3>
+        <span class="pill warn">🔥 ${st} / ${stGoal} ימים</span>
+      </div>
+      <div class="mut small" style="margin-bottom:8px">${histToday.items.length ? `נרשמו היום ${histToday.items.length} פעולות — יישר כוח!` : 'עוד לא נרשם סימון היום. סמן שכבה או פתח סעיפים:'}</div>
+      ${todo.map(row).join('')}
+    </div>
+  `;
+}
+
+function week(W) {
+  const ci = curWeek();
+  if (ci < 0) return `<div class="card">הלוח יתחיל בתאריך <b>${fd(pd(S.start))}</b>.</div>`;
+  const w = W[Math.min(ci, W.length - 1)];
+  let h = '';
+  const od = [];
+  for (let n = A; n <= B; n++) {
+    const s = schedOf(W, n);
+    if (s >= 0 && s < ci && !full(n)) od.push(n);
+  }
+  if (od.length) {
+    h += `<div class="card" style="border-inline-start:4px solid var(--bad)">
+      <div class="card-head"><h3>השלמות משבועות קודמים</h3><span class="pill bad">${od.length} סימנים</span></div>
+      ${od.slice(0, 8).map(row).join('')}
+      ${od.length > 8 ? `<div class="mut small" style="margin-top:6px">ועוד ${od.length - 8} סימנים בהשלמה…</div>` : ''}
+    </div>`;
+  }
+  if (ci >= W.length) {
+    h += '<div class="card">לוח הלימוד הסתיים. אפשר לעדכן תאריך יעד ב<b>עוד ← הגדרות</b>.</div>';
+  } else if (w.t === 'l') {
+    const finSimRows = w.segs.filter(([n, f, t, m]) => t === m).map(([n]) => row(n)).join('');
+    h += `<div class="card">
+      <div class="card-head"><h3>שבוע ${w.i + 1} · מתחיל ב-${fd(w.d)}</h3><span class="pill teal">${w.se} סעיפים</span></div>
+      <div style="margin:8px 0 12px;line-height:1.7">
+        ${w.segs.map(([n, f, t, m]) => `• <b>סימן ${heb(n)}</b> — ${sg(f, t)}${t < m ? ' <span class="warn">(ממשיך לשבוע הבא)</span>' : ''}`).join('<br>')}
+      </div>
+      ${finSimRows}
+    </div>`;
+  } else {
+    h += `<div class="card">
+      <h3>שבוע ${w.i + 1}: ${w.t === 'c' ? 'שבוע השלמה' : 'שבוע חזרה'}</h3>
+      <div class="mut" style="margin-top:6px">${w.t === 'c' ? 'שבוע להשלמת פיגורים וחיזוק.' : 'שבוע חזרה מרוכזת לקראת המבחן.'}</div>
+    </div>`;
+  }
+  return h;
+}
+
+function matchesSearch(n, qRaw) {
+  const q = (qRaw || '').trim();
+  if (!q) return true;
+  const qNorm = normHeb(q);
+  const hStr = normHeb(heb(n));
+  const hPlain = heb(n).replace(/["״׳]/g, '');
+  if (String(n).includes(q)) return true;
+  if (hStr.includes(qNorm)) return true;
+  if (hPlain.includes(q)) return true;
+  return false;
+}
+
+function getFilteredSimList() {
+  const list = [];
+  for (let n = A; n <= B; n++) {
+    const st = simStatus(n);
+    if (S.hideCompletedInAll && statusFilter === 'all' && !searchQuery.trim() && st === 'done') continue;
+    if (statusFilter !== 'all' && st !== statusFilter) continue;
+    if (!matchesSearch(n, searchQuery)) continue;
+    list.push(n);
+  }
+  return list;
+}
+
+function renderSimResultsHTML() {
+  const list = getFilteredSimList();
+  const hiddenCount = (S.hideCompletedInAll && statusFilter === 'all' && !searchQuery.trim())
+    ? Array.from({ length: N }, (_, i) => A + i).filter(n => simStatus(n) === 'done').length
+    : 0;
+  const summary = `<div class="mut small" style="margin-bottom:8px">מוצגים <b>${list.length}</b> סימנים${hiddenCount ? ` (${hiddenCount} סימנים שהושלמו מוסתרים לפי הגדרה)` : ''} · לחץ על כותרת סימן לסעיפים.</div>`;
+  const body = list.length
+    ? list.map(row).join('')
+    : `<div class="card"><div class="mut">לא נמצאו סימנים התואמים לחיפוש או לסינון.</div></div>`;
+  return summary + body;
+}
+
+function allTab() {
+  const countDone = Array.from({ length: N }, (_, i) => A + i).filter(n => simStatus(n) === 'done').length;
+  const countProg = Array.from({ length: N }, (_, i) => A + i).filter(n => simStatus(n) === 'prog').length;
+  const countNone = N - countDone - countProg;
+
+  const opts = [];
+  for (let n = A; n <= B; n++) opts.push(`<option value="${n}">קפיצה לסימן ${heb(n)} (${n})</option>`);
+
+  return `
+    <div class="sticky-search">
+      <div class="search-row">
+        <input type="search" id="simSearch" value="${searchQuery.replace(/"/g, '&quot;')}" placeholder="חיפוש מהיר: רמ״ב, ש״כ, 242…" aria-label="חיפוש סימן" style="margin:0">
+        ${searchQuery ? `<button type="button" class="btn sec sm" id="clearSearch">נקה</button>` : ''}
+      </div>
+      <div class="jump-row">
+        <select id="jumpSimSel" aria-label="קפיצה לסימן">${opts.join('')}</select>
+        <button type="button" class="btn tonal sm" id="jumpSimBtn">פתח וגלול</button>
+      </div>
+      <div class="chip-scroll" role="tablist" aria-label="סינון לפי מצב לימוד">
+        <button type="button" class="fchip ${statusFilter === 'all' ? 'on' : ''}" data-sfilter="all">הכל (${N})</button>
+        <button type="button" class="fchip ${statusFilter === 'prog' ? 'on' : ''}" data-sfilter="prog">בתהליך (${countProg})</button>
+        <button type="button" class="fchip ${statusFilter === 'none' ? 'on' : ''}" data-sfilter="none">טרם התחיל (${countNone})</button>
+        <button type="button" class="fchip ${statusFilter === 'done' ? 'on' : ''}" data-sfilter="done">הושלם (${countDone})</button>
+      </div>
+    </div>
+    <div id="simResults">${renderSimResultsHTML()}</div>
+  `;
+}
+
+function aheadCard(W) {
+  const listW = W || weeks();
+  const ci = curWeek();
+  if (ci < 1 || ci >= listW.length) return '';
+  const Ls = listW.filter(w => w.t === 'l'), q = T / (Ls.length || 1);
+  const prev = Ls.filter(w => w.i < ci).reduce((a, w) => a + w.se, 0);
+  const done = effectiveSeDone(), ah = Math.round(done - prev), R = Math.max(0, T - done);
+  const wl = Math.ceil(R / q);
+  const tot = ci + wl + (S.catchEvery > 0 ? Math.floor(wl / S.catchEvery) : 0) + S.rev;
+  const cur = listW.length, nd = new Date(pd(S.start).getTime() + tot * WK);
+  let h = `<div class="card"><h3>מול הלוח</h3><div style="margin-top:6px">${ah >= 0 ? `<span class="ok">מקדים ב-${ah} סעיפים שקולים (כ-${(ah / q).toFixed(1)} שבועות)</span>` : `<span class="bad">בפיגור של ${-ah} סעיפים שקולים</span>`}</div>`;
+  if (ah > 0 && tot < cur) {
+    h += `<div class="mut small" style="margin:8px 0">בקצב הנוכחי תוכל לסיים עד ${fd(nd)}, ${cur - tot} שבועות לפני ${fd(pd(S.end))}.</div><button type="button" class="btn teal" data-end="${iso(nd)}">קצר את הלוח למועד זה</button>`;
+  }
+  if (S.end0) {
+    h += `<div class="mut small" style="margin:8px 0">הלוח המקורי היה עד ${fd(pd(S.end0))}.</div><button type="button" class="btn sec" data-end="x" data-restore="1">החזר ללוח המקורי</button>`;
+  }
+  return h + '</div>';
+}
+
+function planCard(W) {
+  const listW = W || weeks();
+  const ci = curWeek();
+  if (ci < 0) return '';
+  const m = S.mode === 'sim';
+  const f = md => {
+    const ww = weeks(md);
+    if (ci >= ww.length) return 'הלוח הסתיים';
+    const w = ww[ci];
+    if (w.t !== 'l') return w.t === 'c' ? 'שבוע השלמה' : 'שבוע חזרה';
+    return w.segs.map(([n, a, b, t]) => 'סימן ' + heb(n) + (a === 1 && b === t ? '' : ' (' + sg(a, b) + ')')).join(', ') + ' · ' + w.se + ' סעיפים';
+  };
+  return `<div class="card">
+    <h3>שבוע ${ci + 1}: מה ללמוד</h3>
+    <div style="margin-top:8px"><span class="${m ? 'mut' : 'ok'}">${m ? '' : '● '}לפי סעיפים:</span> ${f('se')}</div>
+    <div style="margin-top:6px"><span class="${m ? 'ok' : 'mut'}">${m ? '● ' : ''}לפי סימנים:</span> ${f('sim')}</div>
+  </div>`;
+}
+
+function plan(W) {
+  const ci = curWeek();
+  const m = S.mode === 'sim';
+  const fc = fullCnt(), pc = totalWeightedPct();
+  return `
+    ${aheadCard(W)}
+    <div class="card">
+      <div class="kpi-grid" style="margin:0">
+        <div><div class="num-big">${fc}/${N}</div><div class="mut small">סימנים מלאים</div></div>
+        <div><div class="num-big">${N - fc}</div><div class="mut small">סימנים שנותרו</div></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pc}%"></div></div>
+      <div><b>${pc}%</b> התקדמות משוקללת · <b>${wFullSe()}/${T}</b> סעיפים מלאים בכל השכבות</div>
+    </div>
+    <div class="card">
+      <h3>שיטת חלוקה שבועית</h3>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="btn${m ? ' sec' : ''}" data-mode="se">לפי סעיפים</button>
+        <button type="button" class="btn${m ? '' : ' sec'}" data-mode="sim">לפי סימנים</button>
+      </div>
+      <div class="mut small" style="margin-top:8px">${m ? 'אותו מספר סימנים בכל שבוע לימוד.' : 'חלוקה מאוזנת לפי מספר הסעיפים בכל שבוע.'}</div>
+    </div>
+    <div class="card">
+      <h3>לוח שבועי מפורט</h3>
+      ${W.map(w => `<div class="wk-row${w.i === ci ? ' cur' : ''}">
+        <span>שבוע ${w.i + 1} · ${fd(w.d)}</span>
+        <span>${w.t === 'l' ? `${w.a === w.b ? 'סימן ' + heb(w.a) : 'סימנים ' + heb(w.a) + '–' + heb(w.b)} · ${w.se} סע׳` : w.t === 'c' ? 'השלמה' : 'חזרה'}</span>
+      </div>`).join('')}
+    </div>
+  `;
+}
+
+/* מעקב הש"ס */
+const SH = [['ברכות',63],['שבת',156],['עירובין',104],['פסחים',120],['שקלים*',21],['ר״ה',34],['יומא',87],['סוכה',55],['ביצה',39],['תענית',30],['מגילה',31],['מועד קטן',28],['חגיגה',26],['יבמות',121],['כתובות',111],['נדרים',90],['נזיר',65],['סוטה',48],['גיטין',89],['קידושין',81],['בבא קמא',118],['בבא מציעא',118],['בבא בתרא',175],['סנהדרין',112],['מכות',23],['שבועות',48],['עבודה זרה',75],['הוריות',13],['זבחים',119],['מנחות',109],['חולין',141],['בכורות',60],['ערכין',33],['תמורה',33],['כריתות',27],['מעילה',20],['קינים',3],['מדות',4],['תמיד',9],['נדה',72]];
+const AB = ['בבא מציעא','בבא קמא','בבא בתרא','ביצה','בכורות','ברכות','גיטין','הוריות','זבחים','חגיגה','חולין','יבמות','יומא','כריתות','כתובות','מגילה','מדות','מועד קטן','מכות','מנחות','מעילה','נדה','נדרים','נזיר','סוטה','סוכה','סנהדרין','עבודה זרה','עירובין','ערכין','פסחים','קידושין','קינים','ר״ה','שבועות','שבת','שקלים*','תמורה','תמיד','תענית'];
+const SZ = ['קינים','מדות','תמיד','הוריות','מעילה','שקלים*','מכות','חגיגה','כריתות','מועד קטן','תענית','מגילה','ערכין','תמורה','ר״ה','ביצה','סוטה','שבועות','סוכה','בכורות','ברכות','נזיר','נדה','עבודה זרה','קידושין','יומא','גיטין','נדרים','עירובין','מנחות','כתובות','סנהדרין','בבא קמא','בבא מציעא','זבחים','פסחים','יבמות','חולין','שבת','בבא בתרא'];
+const SHT = SH.reduce((a, m) => a + m[1], 0);
+const SHO = {
+  sed: SH.map((_, i) => i),
+  ab: AB.map(n => SH.findIndex(m => m[0] === n)),
+  sz: SZ.map(n => SH.findIndex(m => m[0] === n))
+};
+
+function shs() {
+  S.sh = S.sh || { ord: 'sed', cur: 0, pg: {}, log: {} };
+  return S.sh;
+}
+
+function shOne(h, up) {
+  const o = SHO[h.ord];
+  let i = o.indexOf(h.cur);
+  if (i < 0) i = 0;
+  const pg = m => h.pg[m] || 0;
+  if (up) {
+    while (i < o.length && pg(o[i]) >= SH[o[i]][1]) i++;
+    if (i >= o.length) return null;
+    const m = o[i];
+    h.pg[m] = pg(m) + 1;
+    if (h.pg[m] >= SH[m][1]) {
+      let j = i + 1;
+      while (j < o.length && pg(o[j]) >= SH[o[j]][1]) j++;
+      h.cur = o[Math.min(j, o.length - 1)];
+    } else h.cur = m;
+    return m;
+  }
+  if (!pg(o[i])) {
+    let j = i - 1;
+    while (j >= 0 && !pg(o[j])) j--;
+    if (j < 0) return null;
+    i = j;
+  }
+  const m = o[i];
+  h.pg[m]--;
+  if (!h.pg[m]) delete h.pg[m];
+  h.cur = m;
+  return m;
+}
+
+function shAdd(k) {
+  pushUndoPoint();
+  const h = shs(), d = iso(today());
+  let n = 0, lastM = h.cur;
+  for (let x = 0; x < Math.abs(k); x++) {
+    const res = shOne(h, k > 0);
+    if (res !== null) { n++; lastM = res; }
+  }
+  h.log = h.log || {};
+  h.log[d] = Math.max(0, (h.log[d] || 0) + (k > 0 ? n : -n));
+  if (!h.log[d]) delete h.log[d];
+  if (k > 0 && n) recordHistory(d, `ש״ס: ${SH[lastM][0]} (+${n} דף)`, 0);
+  save();
+  showSnack(k > 0 ? `עודכן +${n} דף בש״ס` : `עודכן −${n} דף בש״ס`, true);
+  render();
+}
+
+function shAct(a, v) {
+  const h = shs();
+  if (a === 'add') return shAdd(+v);
+  const nx = () => {
+    const o = SHO[h.ord], f = o.find(m => (h.pg[m] || 0) < SH[m][1]);
+    if (f !== undefined) h.cur = f;
+  };
+  if (a === 'ord') { h.ord = v; nx(); }
+  else if (a === 'cur') { h.cur = +v; }
+  else if (a === 'fin') {
+    pushUndoPoint();
+    const m = +v;
+    if ((h.pg[m] || 0) >= SH[m][1]) delete h.pg[m];
+    else h.pg[m] = SH[m][1];
+    if (h.cur === m && h.pg[m]) nx();
+    showSnack(`עודכנה מסכת ${SH[m][0]}`, true);
+  }
+  save();
+  render();
+}
+
+function shasTab() {
+  const h = shs(), o = SHO[h.ord];
+  const L = Object.values(h.pg || {}).reduce((a, b) => a + b, 0);
+  const pc = Math.round(L * 100 / SHT), rem = SHT - L, td = iso(today()), lg = h.log || {}, c = h.cur || 0;
+  let sum = 0, first = null;
+  for (const k in lg) {
+    if (Math.round((today() - pd(k)) / DAY) < 30) sum += lg[k];
+    if (!first || k < first) first = k;
+  }
+  const span = first ? Math.min(30, Math.round((today() - pd(first)) / DAY) + 1) : 0;
+  const pace = span ? sum / span : 0;
+  const fin = p => {
+    if (!rem) return 'הושלם! 🎉';
+    if (p <= 0) return '—';
+    const n = Math.ceil(rem / p);
+    return fd(new Date(today().getTime() + n * DAY)) + ' (' + n + ' ימים)';
+  };
+  return `
+    <div class="card hero-card">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" style="stroke-dasharray:${(pc * 3.267).toFixed(1)} 327"/>
+        <text x="60" y="70" text-anchor="middle" class="ring-txt">${pc}%</text>
+      </svg>
+      <div>
+        <div class="num-big">${L} <span class="mut small">/ ${SHT} דפים</span></div>
+        <div class="mut small">נותרו ${rem} דפים · היום נרשמו ${lg[td] || 0} דפים</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>מסכת נוכחית: ${SH[c][0]}</h3><span class="pill teal">${h.pg[c] || 0}/${SH[c][1]}</span></div>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="btn sec" data-sh="add:-1">−1</button>
+        <button type="button" class="btn teal" data-sh="add:1">+1 דף</button>
+        <button type="button" class="btn" data-sh="add:2">+2 דפים</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>תחזית סיום</h3>
+      <div style="margin-top:6px">בקצב שלך (${pace.toFixed(1)} דפים ליום ב-30 הימים האחרונים): <b>${fin(pace)}</b></div>
+      <div class="mut small" style="margin-top:4px">דף ליום: ${fin(1)} · שני דפים ליום: ${fin(2)}</div>
+    </div>
+    <div class="card">
+      <h3>סדר המסכתות</h3>
+      <div class="btn-row" style="margin:10px 0">
+        ${[['sed', 'סדר הש״ס'], ['ab', 'א-ב'], ['sz', 'לפי גודל']].map(([k, t]) => `<button type="button" class="btn${h.ord === k ? '' : ' sec'}" data-sh="ord:${k}">${t}</button>`).join('')}
+      </div>
+      ${o.map(m => {
+        const g = (h.pg && h.pg[m]) || 0, t = SH[m][1];
+        return `<div class="masechet-row${m === c ? ' cur' : ''}${g >= t ? ' dn' : ''}" data-sh="cur:${m}">
+          <div class="m-info"><b>${SH[m][0]}</b> <span class="mut small">${g}/${t}</span><div class="progress-track"><div class="progress-fill" style="width:${Math.round(g * 100 / t)}%"></div></div></div>
+          <button type="button" class="m-ck" data-sh="fin:${m}">✓</button>
+        </div>`;
+      }).join('')}
+      <div class="mut small" style="margin-top:8px">* שקלים מהתלמוד הירושלמי.</div>
+    </div>
+  `;
+}
+
+function logTab() {
+  const hist = S.history || {};
+  const dates = Object.keys(hist).sort().reverse().slice(0, 20);
+  return `
+    <div class="card">
+      <div class="card-head"><h3>יומן פעילות לימודית</h3><span class="pill teal">${dates.length} ימים</span></div>
+      <div class="mut small" style="margin-bottom:8px">רישום מקומי מפורט של מה שסומן וסעיפים שקולים מתועדים לכל יום.</div>
+      ${dates.length ? dates.map(d => {
+        const obj = hist[d];
+        return `<div class="card" style="margin:8px 0;padding:12px;background:var(--surface-2)">
+          <div class="card-head"><b>${fd(pd(d))}</b><span class="pill ok">+${obj.se || 0} סעיפים</span></div>
+          ${(obj.items || []).map(it => `<div class="mut small">• ${it}</div>`).join('')}
+        </div>`;
+      }).join('') : `<div class="mut">עדיין לא נרשמה פעילות ביומן. כל סימון חדש יתועד אוטומטית.</div>`}
+    </div>
+  `;
+}
+
+function exportBackup() {
+  const payload = { app: 'shabbat-tracker-offline', version: 4, exportedAt: new Date().toISOString(), data: S };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url;
+  a.download = 'גיבוי-הלכות-שבת-' + iso(today()) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  const st = document.getElementById('backupStatus');
+  if (st) st.textContent = 'קובץ הגיבוי הורד בהצלחה.';
+  showSnack('קובץ הגיבוי הורד', false);
+}
+
+function importBackup(file, mode = 'all') {
+  const st = document.getElementById('backupStatus');
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      const data = obj && obj.data ? obj.data : obj;
+      if (!data || typeof data !== 'object' || !data.done) throw new Error('קובץ לא מזוהה');
+      openConfirm({
+        title: 'אישור ייבוא גיבוי',
+        body: mode === 'progress'
+          ? 'ייבוא זה יעדכן רק את סימוני ההתקדמות והש״ס וישמור על ההגדרות הנוכחיות. להמשיך?'
+          : 'ייבוא זה יחליף את הנתונים הנוכחיים (תישמר נקודת שחזור אוטומטית). להמשיך?',
+        confirmText: 'ייבא גיבוי',
+        onConfirm: () => {
+          saveSnapshot();
+          if (mode === 'progress') {
+            S.done = data.done || {};
+            S.sf = data.sf || {};
+            S.days = data.days || {};
+            S.history = data.history || {};
+            if (data.sh) S.sh = data.sh;
+          } else {
+            S = Object.assign({}, S, data);
+          }
+          applyAppearance();
+          save();
+          if (st) st.textContent = 'הגיבוי נטען בהצלחה.';
+          showSnack('הגיבוי שוחזר בהצלחה', false);
+          render();
+        }
+      });
+    } catch (e) {
+      if (st) st.textContent = 'לא ניתן לייבא את הקובץ. בחר קובץ JSON תקין.';
+      showSnack('קובץ גיבוי לא תקין', false);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function setTab() {
+  const th = S.theme || 'auto';
+  const fs = S.fontSize || 'md';
+  const layers = (S.layers && S.layers.length) ? S.layers : DEFAULT_LAYERS;
+
+  const navBar = `
+    <div class="chip-scroll" role="tablist" style="margin-bottom:10px;padding-bottom:4px">
+      <button type="button" class="fchip ${settingsSec === 'plan' ? 'on' : ''}" data-ssec="plan">📅 תוכנית ויעדים</button>
+      <button type="button" class="fchip ${settingsSec === 'layers' ? 'on' : ''}" data-ssec="layers">📚 שכבות ומשקל</button>
+      <button type="button" class="fchip ${settingsSec === 'display' ? 'on' : ''}" data-ssec="display">🎨 תצוגה ונוחות</button>
+      <button type="button" class="fchip ${settingsSec === 'data' ? 'on' : ''}" data-ssec="data">💾 גיבוי ואיפוס</button>
+    </div>
+  `;
+
+  if (settingsSec === 'layers') {
+    return navBar + `
+      <div class="card">
+        <h3>שכבות הלימוד ומשקלן</h3>
+        <div class="mut small" style="margin-bottom:8px">אפשר להפעיל/להשבית שכבה, לערוך את שמה או לקבוע משקל באחוזי ההתקדמות.</div>
+        ${layers.map((l, idx) => `
+          <div class="card" style="margin:8px 0;padding:12px;background:var(--surface-2)">
+            <label class="toggle-row" style="margin:0 0 8px">
+              <span><b>שכבה ${idx + 1}: פעילה</b></span>
+              <input type="checkbox" class="lyr-en" data-idx="${idx}" ${l.enabled ? 'checked' : ''}>
+            </label>
+            <label for="lyrName_${idx}">שם השכבה</label>
+            <input type="text" class="lyr-nm" id="lyrName_${idx}" data-idx="${idx}" value="${(l.label || '').replace(/"/g, '&quot;')}">
+            <label for="lyrW_${idx}">משקל באחוזים</label>
+            <input type="number" step="0.5" min="0.5" max="10" class="lyr-wt" id="lyrW_${idx}" data-idx="${idx}" value="${l.weight || 1}">
+          </div>
+        `).join('')}
+        <button type="button" class="btn sec full" id="resetLayers">שחזר ברירת מחדל (טור, שו״ע, משנ״ב)</button>
+      </div>
+    `;
+  }
+
+  if (settingsSec === 'display') {
+    return navBar + `
+      <div class="card">
+        <h3>תצוגה והתנהגות</h3>
+        <label for="themeSel">ערכת צבעים</label>
+        <select id="themeSel">
+          <option value="auto"${th === 'auto' ? ' selected' : ''}>אוטומטי (לפי המכשיר)</option>
+          <option value="light"${th === 'light' ? ' selected' : ''}>בהיר</option>
+          <option value="dark"${th === 'dark' ? ' selected' : ''}>כהה</option>
+        </select>
+
+        <label for="fontSel">גודל טקסט</label>
+        <select id="fontSel">
+          <option value="sm"${fs === 'sm' ? ' selected' : ''}>קטן</option>
+          <option value="md"${fs === 'md' ? ' selected' : ''}>רגיל</option>
+          <option value="lg"${fs === 'lg' ? ' selected' : ''}>גדול</option>
+          <option value="xl"${fs === 'xl' ? ' selected' : ''}>גדול מאוד</option>
+        </select>
+
+        <label class="toggle-row">
+          <span>הסתר סימנים שהושלמו במבט "הכל" (כשאין חיפוש/מסנן)</span>
+          <input type="checkbox" id="hideDoneOpt" ${S.hideCompletedInAll ? 'checked' : ''}>
+        </label>
+
+        <label class="toggle-row">
+          <span>פתח אוטומטית את הסימן הבא אחרי סימון "✓ הכל"</span>
+          <input type="checkbox" id="autoExpOpt" ${S.autoExpandNext ? 'checked' : ''}>
+        </label>
+
+        <label class="toggle-row">
+          <span>חגיגה ואפקטים בהשלמת סימן</span>
+          <input type="checkbox" id="celebOpt" ${S.celebrate !== false ? 'checked' : ''}>
+        </label>
+
+        <label class="toggle-row">
+          <span>אנימציות כניסה לכרטיסיות</span>
+          <input type="checkbox" id="animOpt" ${S.animations !== false ? 'checked' : ''}>
+        </label>
+      </div>
+    `;
+  }
+
+  if (settingsSec === 'data') {
+    const hasSnap = !!(S.snapshot && S.snapshot.at);
+    return navBar + `
+      <div class="card">
+        <h3>גיבוי, שחזור ואיפוס</h3>
+        <div class="mut small" style="margin:4px 0 10px">ייצוא וייבוא קובץ JSON להעברה בין מכשירים או לשמירה בטוחה.</div>
+        <div class="btn-row">
+          <button type="button" class="btn teal" id="backup">הורדת גיבוי מלא</button>
+          <button type="button" class="btn sec" id="pickImportAll">ייבוא גיבוי (הכל)</button>
+          <button type="button" class="btn sec" id="pickImportProg">ייבוא סימונים בלבד</button>
+        </div>
+        <input type="file" id="importFileAll" accept="application/json,.json" hidden>
+        <input type="file" id="importFileProg" accept="application/json,.json" hidden>
+        <div class="mut small" id="backupStatus" role="status" aria-live="polite" style="margin-top:8px"></div>
+
+        <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">
+          <div class="card-head"><b>נקודת שחזור מקומית</b><span class="pill ${hasSnap ? 'ok' : ''}">${hasSnap ? fd(new Date(S.snapshot.at)) : 'אין'}</span></div>
+          <div class="btn-row" style="margin-top:8px">
+            <button type="button" class="btn sec" id="saveSnapBtn">שמור נקודת שחזור</button>
+            ${hasSnap ? `<button type="button" class="btn tonal" id="restoreSnapBtn">שחזר נקודת שחזור</button>` : ''}
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">
+          <div class="btn-row">
+            <button type="button" class="btn sec" id="rstShas">איפוס ש״ס בלבד</button>
+            <button type="button" class="btn bad" id="rstAll">איפוס כל סימוני הלימוד</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return navBar + `
+    <div class="card">
+      <h3>תוכנית לימוד ויעדים</h3>
+      <label for="s1">תאריך התחלה</label>
+      <input type="date" id="s1" value="${S.start}">
+      <label for="s2">תאריך יעד / מבחן</label>
+      <input type="date" id="s2" value="${S.end}">
+      <label for="s3">שבועות חזרה בסוף</label>
+      <input type="number" id="s3" min="0" max="30" value="${S.rev}">
+      <label for="s4">שבוע השלמה כל כמה שבועות (0 = ללא)</label>
+      <input type="number" id="s4" min="0" max="30" value="${S.catchEvery}">
+      <label for="sWkOv">מכסת סעיפים קבועה לשבוע (0 = חלוקה אוטומטית)</label>
+      <input type="number" id="sWkOv" min="0" max="120" value="${S.weeklySeOverride || 0}">
+      <label for="sDayG">יעד סעיפים יומי מותאם (0 = אוטומטי)</label>
+      <input type="number" id="sDayG" min="0" max="40" value="${S.dailyGoalSe || 0}">
+      <label for="sStrG">יעד רצף ימים (🔥)</label>
+      <input type="number" id="sStrG" min="1" max="365" value="${S.streakGoal || 7}">
+      <div class="mut small">החומר כולל סימנים ${heb(A)}–${heb(B)} (${T} סעיפים).</div>
+    </div>
+  `;
+}
+
+function moreScreen() {
+  const subBar = `
+    <div class="card">
+      <div class="card-head"><h2>עוד באפליקציה</h2><span class="pill teal">אופליין מלא</span></div>
+      <div class="btn-row">
+        <button type="button" class="btn${moreView === 'shas' ? '' : ' sec'}" data-mview="shas">📖 מעקב הש״ס</button>
+        <button type="button" class="btn${moreView === 'log' ? '' : ' sec'}" data-mview="log">📝 יומן פעילות</button>
+        <button type="button" class="btn${moreView === 'set' ? '' : ' sec'}" data-mview="set">⚙️ הגדרות</button>
+      </div>
+    </div>
+  `;
+
+  if (moreView === 'shas') return subBar + shasTab();
+  if (moreView === 'log') return subBar + logTab();
+  if (moreView === 'set') return subBar + setTab();
+
+  const h = shs();
+  const shasPages = Object.values(h.pg || {}).reduce((a, b) => a + b, 0);
+  const histDays = Object.keys(S.history || {}).length;
+
+  return subBar + `
+    <div class="card" style="cursor:pointer" data-mview="shas">
+      <div class="card-head"><h3>📖 מעקב הש״ס</h3><span class="pill teal">${shasPages}/${SHT} דפים</span></div>
+      <div class="mut small">מעקב אחר התקדמות בדפי הגמרא לפי סדר הש״ס, א-ב או גודל המסכת.</div>
+    </div>
+    <div class="card" style="cursor:pointer" data-mview="log">
+      <div class="card-head"><h3>📝 יומן פעילות</h3><span class="pill ok">${histDays} ימים</span></div>
+      <div class="mut small">רישום יומי של מה שסומן וסעיפים שקולים שבוצעו.</div>
+    </div>
+    <div class="card" style="cursor:pointer" data-mview="set">
+      <div class="card-head"><h3>⚙️ הגדרות, שכבות וגיבוי</h3><span class="pill">התאמה מלאה</span></div>
+      <div class="mut small">תוכנית ויעדים, שכבות ומשקולות, גודל טקסט וצבעים, גיבוי JSON ונקודות שחזור.</div>
+    </div>
+  `;
+}
+
+function render() {
+  const stEl = document.getElementById('topStreak');
+  if (stEl) stEl.textContent = '🔥 ' + streak();
+
+  document.getElementById('nav').innerHTML = [
+    ['home', 'בית', '🏠'],
+    ['week', 'השבוע', '📅'],
+    ['all', 'לימוד', '📚'],
+    ['plan', 'תוכנית', '🗓️'],
+    ['more', 'עוד', '✨']
+  ].map(([k, t, ic]) =>
+    `<button type="button" data-tab="${k}" class="${k === tab ? 'on' : ''}" aria-current="${k === tab ? 'page' : 'false'}"><span class="nav-pill">${ic}</span><span>${t}</span></button>`
+  ).join('');
+
+  const W = weeks();
+  const views = {
+    home: () => home(W),
+    week: () => week(W),
+    all: allTab,
+    plan: () => plan(W),
+    more: moreScreen
+  };
+  document.getElementById('v').innerHTML = views[tab]();
+  bind();
+
+  if (tab === 'all' && lastFocusedSearch) {
+    const inp = document.getElementById('simSearch');
+    if (inp) {
+      inp.focus();
+      try {
+        const len = inp.value.length;
+        inp.setSelectionRange(len, len);
+      } catch (_) {}
+    }
+  }
+}
+
+function refreshSimListOnly() {
+  const box = document.getElementById('simResults');
+  if (box) box.innerHTML = renderSimResultsHTML();
+}
+
+function bind() {
+  const g = id => document.getElementById(id);
+
+  if (tab === 'home') {
+    const goNext = g('goNextSim');
+    if (goNext) {
+      goNext.onclick = () => {
+        let nxt = null;
+        for (let n = A; n <= B; n++) if (!full(n)) { nxt = n; break; }
+        if (nxt) {
+          OPEN.add(nxt);
+          searchQuery = '';
+          statusFilter = 'all';
+          tab = 'all';
+          lastFocusedSearch = false;
+          render();
+          setTimeout(() => {
+            const target = document.querySelector(`[data-n="${nxt}"][data-l="x"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 50);
+        }
+      };
+    }
+  }
+
+  if (tab === 'all') {
+    const inp = g('simSearch');
+    if (inp) {
+      inp.onfocus = () => { lastFocusedSearch = true; };
+      inp.onblur = () => { lastFocusedSearch = false; };
+      inp.oninput = e => {
+        searchQuery = e.target.value;
+        refreshSimListOnly();
+      };
+    }
+    const clr = g('clearSearch');
+    if (clr) {
+      clr.onclick = () => {
+        searchQuery = '';
+        lastFocusedSearch = false;
+        render();
+      };
+    }
+    const jumpBtn = g('jumpSimBtn');
+    const jumpSel = g('jumpSimSel');
+    if (jumpBtn && jumpSel) {
+      jumpBtn.onclick = () => {
+        const targetN = +jumpSel.value;
+        searchQuery = '';
+        statusFilter = 'all';
+        OPEN.add(targetN);
+        render();
+        setTimeout(() => {
+          const el = document.querySelector(`[data-n="${targetN}"][data-l="x"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
+      };
+    }
+  }
+
+  if (tab === 'more' && moreView === 'set') {
+    if (settingsSec === 'plan') {
+      const u = () => {
+        const start = g('s1').value || S.start, end = g('s2').value || S.end;
+        if (pd(end) <= pd(start)) {
+          showSnack('תאריך הסיום חייב להיות אחרי תאריך ההתחלה', false);
+          g('s2').value = S.end;
+          return false;
+        }
+        S.start = start;
+        S.end = end;
+        S.rev = Math.min(30, Math.max(0, +g('s3').value || 0));
+        S.catchEvery = Math.min(30, Math.max(0, +g('s4').value || 0));
+        S.weeklySeOverride = Math.min(120, Math.max(0, +g('sWkOv').value || 0));
+        S.dailyGoalSe = Math.min(40, Math.max(0, +g('sDayG').value || 0));
+        S.streakGoal = Math.min(365, Math.max(1, +g('sStrG').value || 7));
+        save();
+        showSnack('ההגדרות נשמרו', false);
+        return true;
+      };
+      ['s1', 's2', 's3', 's4', 'sWkOv', 'sDayG', 'sStrG'].forEach(id => {
+        if (g(id)) g(id).onchange = () => { if (u()) render(); };
+      });
+    }
+
+    if (settingsSec === 'layers') {
+      document.querySelectorAll('.lyr-en').forEach(el => {
+        el.onchange = () => {
+          const i = +el.dataset.idx;
+          S.layers[i].enabled = el.checked;
+          if (!activeLayers().length) S.layers[i].enabled = true;
+          save();
+          showSnack('עודכנו השכבות', false);
+          render();
+        };
+      });
+      document.querySelectorAll('.lyr-nm').forEach(el => {
+        el.onchange = () => {
+          const i = +el.dataset.idx;
+          S.layers[i].label = (el.value || '').trim() || DEFAULT_LAYERS[i].label;
+          save();
+          showSnack('שם השכבה עודכן', false);
+        };
+      });
+      document.querySelectorAll('.lyr-wt').forEach(el => {
+        el.onchange = () => {
+          const i = +el.dataset.idx;
+          S.layers[i].weight = Math.max(0.5, Math.min(10, parseFloat(el.value) || 1));
+          save();
+          showSnack('משקל השכבה עודכן', false);
+        };
+      });
+      if (g('resetLayers')) {
+        g('resetLayers').onclick = () => {
+          S.layers = DEFAULT_LAYERS.map(x => ({ ...x }));
+          save();
+          showSnack('השכבות אופסו לברירת המחדל', false);
+          render();
+        };
+      }
+    }
+
+    if (settingsSec === 'display') {
+      if (g('themeSel')) {
+        g('themeSel').onchange = e => {
+          S.theme = e.target.value;
+          applyAppearance();
+          save();
+          showSnack('ערכת הצבעים עודכנה', false);
+        };
+      }
+      if (g('fontSel')) {
+        g('fontSel').onchange = e => {
+          S.fontSize = e.target.value;
+          applyAppearance();
+          save();
+          showSnack('גודל הטקסט עודכן', false);
+        };
+      }
+      if (g('hideDoneOpt')) {
+        g('hideDoneOpt').onchange = e => {
+          S.hideCompletedInAll = e.target.checked;
+          save();
+          showSnack('הגדרת הסינון עודכנה', false);
+        };
+      }
+      if (g('autoExpOpt')) {
+        g('autoExpOpt').onchange = e => {
+          S.autoExpandNext = e.target.checked;
+          save();
+          showSnack('הגדרת הפתיחה האוטומטית עודכנה', false);
+        };
+      }
+      if (g('celebOpt')) {
+        g('celebOpt').onchange = e => {
+          S.celebrate = e.target.checked;
+          save();
+          showSnack('הגדרת החגיגה עודכנה', false);
+        };
+      }
+      if (g('animOpt')) {
+        g('animOpt').onchange = e => {
+          S.animations = e.target.checked;
+          applyAppearance();
+          save();
+          showSnack('הגדרת האנימציות עודכנה', false);
+        };
+      }
+    }
+
+    if (settingsSec === 'data') {
+      if (g('backup')) g('backup').onclick = exportBackup;
+      if (g('pickImportAll')) g('pickImportAll').onclick = () => g('importFileAll').click();
+      if (g('pickImportProg')) g('pickImportProg').onclick = () => g('importFileProg').click();
+      if (g('importFileAll')) g('importFileAll').onchange = e => importBackup(e.target.files && e.target.files[0], 'all');
+      if (g('importFileProg')) g('importFileProg').onchange = e => importBackup(e.target.files && e.target.files[0], 'progress');
+      if (g('saveSnapBtn')) {
+        g('saveSnapBtn').onclick = () => {
+          saveSnapshot();
+          save();
+          showSnack('נקודת שחזור נשמרה', false);
+          render();
+        };
+      }
+      if (g('restoreSnapBtn')) {
+        g('restoreSnapBtn').onclick = () => {
+          openConfirm({
+            title: 'שחזור נקודת שחזור',
+            body: 'לשחזר את ההתקדמות והש״ס לנקודת השחזור האחרונה שנשמרה?',
+            confirmText: 'שחזר כעת',
+            onConfirm: () => {
+              const snap = S.snapshot;
+              if (!snap) return;
+              S.done = snap.done || {};
+              S.sf = snap.sf || {};
+              S.days = snap.days || {};
+              S.history = snap.history || {};
+              S.sh = snap.sh || { ord: 'sed', cur: 0, pg: {}, log: {} };
+              save();
+              showSnack('נקודת השחזור שוחזרה', false);
+              render();
+            }
+          });
+        };
+      }
+      if (g('rstShas')) {
+        g('rstShas').onclick = () => {
+          openConfirm({
+            title: 'איפוס מעקב הש״ס',
+            body: 'לאפס את כל סימוני הדפים והמסכתות בש״ס? (סימוני הלכות שבת יישארו).',
+            confirmText: 'אפס ש״ס',
+            danger: true,
+            onConfirm: () => {
+              saveSnapshot();
+              S.sh = { ord: 'sed', cur: 0, pg: {}, log: {} };
+              save();
+              showSnack('מעקב הש״ס אופס', true);
+              render();
+            }
+          });
+        };
+      }
+      if (g('rstAll')) {
+        g('rstAll').onclick = () => {
+          openConfirm({
+            title: 'איפוס כל סימוני הלימוד',
+            body: 'למחוק את כל סימוני הלכות שבת והסעיפים? (תישמר נקודת שחזור אוטומטית).',
+            confirmText: 'אפס הכל',
+            danger: true,
+            onConfirm: () => {
+              saveSnapshot();
+              S.done = {};
+              S.sf = {};
+              S.days = {};
+              save();
+              showSnack('כל הסימונים אופסו', true);
+              render();
+            }
+          });
+        };
+      }
+    }
+  }
+}
+
+document.getElementById('quickThemeBtn').addEventListener('click', () => {
+  const order = ['auto', 'light', 'dark'];
+  const cur = S.theme || 'auto';
+  S.theme = order[(order.indexOf(cur) + 1) % order.length];
+  applyAppearance();
+  save();
+  const names = { auto: 'אוטומטי', light: 'בהיר', dark: 'כהה' };
+  showSnack('ערכת צבעים: ' + names[S.theme], false);
+});
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]');
+  if (t) {
+    tab = t.dataset.tab;
+    if (tab === 'more') moreView = 'menu';
+    lastFocusedSearch = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const mv = e.target.closest('[data-mview]');
+  if (mv) {
+    moreView = mv.dataset.mview;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const ss = e.target.closest('[data-ssec]');
+  if (ss) {
+    settingsSec = ss.dataset.ssec;
+    render();
+    return;
+  }
+
+  const sf = e.target.closest('[data-sfilter]');
+  if (sf) {
+    statusFilter = sf.dataset.sfilter;
+    lastFocusedSearch = false;
+    render();
+    return;
+  }
+
+  const sh = e.target.closest('[data-sh]');
+  if (sh) {
+    const [a, v] = sh.dataset.sh.split(':');
+    shAct(a, v);
+    return;
+  }
+
+  const en = e.target.closest('[data-end]');
+  if (en) {
+    pushUndoPoint();
+    if (en.dataset.restore) {
+      S.end = S.end0 || S.end;
+      delete S.end0;
+      showSnack('הלוח המקורי שוחזר', true);
+    } else {
+      S.end0 = S.end0 || S.end;
+      S.end = en.dataset.end;
+      showSnack('תאריך הסיום עודכן', true);
+    }
+    save();
+    render();
+    return;
+  }
+
+  const md = e.target.closest('[data-mode]');
+  if (md) {
+    S.mode = md.dataset.mode;
+    save();
+    showSnack(S.mode === 'sim' ? 'חלוקה לפי סימנים פעילה' : 'חלוקה לפי סעיפים פעילה', false);
+    render();
+    return;
+  }
+
+  const b = e.target.closest('[data-n]');
+  if (!b) return;
+  const n = +b.dataset.n, l = b.dataset.l, d = iso(today()), was = full(n);
+
+  if (l === 'x') {
+    if (OPEN.has(n)) OPEN.delete(n);
+    else OPEN.add(n);
+    render();
+    return;
+  }
+
+  pushUndoPoint();
+  const M = SE[n - A], ALL = () => Array.from({ length: M }, (_, i) => i + 1);
+  const wSum = totalLayerWeight();
+  const wS = Number(((S.layers || DEFAULT_LAYERS).find(x => x.id === 's') || { weight: 1 }).weight) || 1;
+  const wLy = lyId => Number(((S.layers || DEFAULT_LAYERS).find(x => x.id === lyId) || { weight: 1 }).weight) || 1;
+
+  if (l[0] === 'q') {
+    const b0 = sfOf(n).length;
+    if (l === 'qa') {
+      setSf(n, b0 === M ? [] : ALL());
+      syncS(n, d);
+      const after = sfOf(n).length;
+      const seDelta = ((after - b0) * wS) / wSum;
+      recordHistory(d, `סימן ${heb(n)}: ${b0 === M ? 'ניקוי סעיפים' : 'סימון כל הסעיפים'}`, seDelta);
+      showSnack(`עודכנו סעיפים בסימן ${heb(n)}`, true);
+    } else if (l === 'qr') {
+      const fEl = document.getElementById('rFrom_' + n);
+      const tEl = document.getElementById('rTo_' + n);
+      const fromV = Math.max(1, Math.min(M, +(fEl && fEl.value) || 1));
+      const toV = Math.max(1, Math.min(M, +(tEl && tEl.value) || fromV));
+      const lo = Math.min(fromV, toV), hi = Math.max(fromV, toV);
+      const curSet = new Set(sfOf(n));
+      for (let i = lo; i <= hi; i++) curSet.add(i);
+      setSf(n, [...curSet]);
+      syncS(n, d);
+      const addedCnt = Math.max(0, sfOf(n).length - b0);
+      recordHistory(d, `סימן ${heb(n)}: סעיפים ${lo}–${hi}`, (addedCnt * wS) / wSum);
+      showSnack(`סומנו סעיפים ${lo}–${hi} בסימן ${heb(n)}`, true);
+    } else {
+      const q = +l.slice(1), a = sfOf(n);
+      const exists = a.includes(q);
+      setSf(n, exists ? a.filter(x => x !== q) : [...a, q]);
+      syncS(n, d);
+      const seDelta = ((exists ? -1 : 1) * wS) / wSum;
+      recordHistory(d, `סימן ${heb(n)} סעיף ${q} (${exists ? 'הוסר' : 'סומן'})`, seDelta);
+      showSnack(`${exists ? 'הוסר' : 'סומן'} סעיף ${q} בסימן ${heb(n)}`, true);
+    }
+  } else if (l === 'a') {
+    const f = full(n);
+    const act = activeLayers();
+    act.forEach(ly => {
+      if (f) delete S.done[n + ly.id];
+      else S.done[n + ly.id] = S.done[n + ly.id] || d;
+    });
+    setSf(n, f ? [] : ALL());
+    recordHistory(d, f ? `נוקה סימן ${heb(n)}` : `הושלם סימן ${heb(n)}`, f ? -M : M);
+    showSnack(f ? `נוקו סימוני סימן ${heb(n)}` : `סומן כל סימן ${heb(n)}`, true);
+    if (!f && S.autoExpandNext && n < B) OPEN.add(n + 1);
+  } else {
+    const lyObj = activeLayers().find(x => x.id === l);
+    const lyTitle = lyObj ? lyObj.label : l;
+    const lw = wLy(l) / wSum;
+    if (S.done[n + l]) {
+      delete S.done[n + l];
+      recordHistory(d, `הוסר ${lyTitle} בסימן ${heb(n)}`, -(M * lw));
+      showSnack(`הוסר ${lyTitle} מסימן ${heb(n)}`, true);
+    } else {
+      S.done[n + l] = d;
+      recordHistory(d, `נלמד ${lyTitle} בסימן ${heb(n)}`, M * lw);
+      showSnack(`נשמר ${lyTitle} בסימן ${heb(n)}`, true);
+    }
+    if (l === 's') setSf(n, S.done[n + 's'] ? ALL() : []);
+  }
+
+  if (!was && full(n)) setTimeout(() => burst(n), 40);
+  save();
+  render();
+});
+
+(function init() {
+  try {
+    const raw = localStorage.getItem('shabbatTracker');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      S = Object.assign({}, S, parsed);
+      if (!Array.isArray(S.layers) || !S.layers.length) {
+        S.layers = DEFAULT_LAYERS.map(x => ({ ...x }));
+      }
+    }
+  } catch (e) {}
+  applyAppearance();
+  render();
+})();
+</script>
+</body>
+</html>
